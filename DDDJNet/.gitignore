@@ -1,0 +1,31 @@
+## .NET 构建产物
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+*.cache
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+## 日志与本地配置
+*.log
+appsettings.Local.json
+appsettings.*.Local.json
+
+## EF Core 迁移临时
+*.tmp
+
+## 操作系统
+.DS_Store
+Thumbs.db
+
+## 发布产物
+publish/
+artifacts/
