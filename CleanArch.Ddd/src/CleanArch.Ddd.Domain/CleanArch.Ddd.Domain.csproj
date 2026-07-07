@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>CleanArch.Ddd.Domain</RootNamespace>
+    <AssemblyName>CleanArch.Ddd.Domain</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Domain 层保持零第三方依赖，是 Clean Architecture 的核心 -->
+
+</Project>

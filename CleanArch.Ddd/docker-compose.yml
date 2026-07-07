@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: cleanarch-postgres
+    environment:
+      POSTGRES_DB: cleanarch
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cleanarch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cleanarch-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=cleanarch;Username=postgres;Password=postgres"
+      Jwt__SigningKey: "${JWT_SIGNING_KEY:-CHANGE_ME_TO_AT_LEAST_32_CHARACTERS_LONG_KEY_2024_DO_NOT_USE_IN_PROD}"
+      Database__Provider: postgresql
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # 可选：OpenTelemetry / Jaeger 收集器
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    container_name: cleanarch-jaeger
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "16686:16686" # Jaeger UI
+    profiles: ["observability"]
+
+volumes:
+  postgres-data:

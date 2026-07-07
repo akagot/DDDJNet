@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/node_modules/
+.git/
+.gitignore
+.vs/
+.idea/
+*.md
+docker-compose.yml
+tests/
+*.user
+*.suo
+.DS_Store
