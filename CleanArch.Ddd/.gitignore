@@ -1,0 +1,33 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# 测试结果
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# 日志与本地文件
+logs/
+*.log
+*.db
+*.sqlite
+cleanarch-dev.db
+
+# 用户机密
+appsettings.Development.Local.json
+secrets.json
+.env
+
+# IDE
+*.swp
+*.swo
+*~
+.DS_Store
