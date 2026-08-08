@@ -1,12 +1,17 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/DDDJNet.Api/DDDJNet.Api.csproj" />
+    <Project Path="src/DDDJNet.AppHost/DDDJNet.AppHost.csproj" />
     <Project Path="src/DDDJNet.Application/DDDJNet.Application.csproj" />
     <Project Path="src/DDDJNet.Domain/DDDJNet.Domain.csproj" />
     <Project Path="src/DDDJNet.Infrastructure/DDDJNet.Infrastructure.csproj" />
+    <Project Path="src/DDDJNet.McpServer/DDDJNet.McpServer.csproj" />
+    <Project Path="src/DDDJNet.ServiceDefaults/DDDJNet.ServiceDefaults.csproj" />
     <Project Path="src/DDDJNet.Shared/DDDJNet.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DDDJNet.Tests/DDDJNet.Tests.csproj" />
+    <Project Path="tests/DDDJNet.ArchitectureTests/DDDJNet.ArchitectureTests.csproj" />
+    <Project Path="tests/DDDJNet.IntegrationTests/DDDJNet.IntegrationTests.csproj" />
   </Folder>
 </Solution>

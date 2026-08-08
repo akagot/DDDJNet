@@ -18,6 +18,15 @@ public interface IApplicationDbContext
     /// <summary>客户集合。</summary>
     DbSet<Domain.Ordering.Customers.Customer> Customers { get; }
 
+    /// <summary>库存项集合。</summary>
+    DbSet<Domain.Inventory.Items.InventoryItem> InventoryItems { get; }
+
+    /// <summary>优惠券定义集合。</summary>
+    DbSet<Domain.Coupons.Coupon> Coupons { get; }
+
+    /// <summary>用户优惠券领取记录集合。</summary>
+    DbSet<Domain.Coupons.CouponClaim> CouponClaims { get; }
+
     /// <summary>工作单元引用，用于提交事务。</summary>
     IUnitOfWork UnitOfWork { get; }
 }

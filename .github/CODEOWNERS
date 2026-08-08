@@ -1,0 +1,77 @@
+# Code Owners
+# Each line is a file pattern followed by one or more owners.
+# Owners are automatically requested for review on PRs.
+#
+# See https://docs.github.com/en/repositories/working-with-files/managing-files-and-folders-in-your-repository/about-code-owners
+#
+# ----------------------------------------------------------------------
+# DDDJNet Code Owners
+# 让每一次 PR,都有人 review;让每一个修改,都有 maintainer 把关。
+# ----------------------------------------------------------------------
+
+# ─── Default fallback ───
+# Any file not matched below will fall back to the @dddjnet/maintainers team.
+*                          @dddjnet/maintainers
+
+# ─── Domain Layer (DDD 核心) ───
+# Domain 是整个框架的"灵魂",任何修改都需要核心 maintainer 审批
+/src/DDDJNet.Domain/      @dddjnet/maintainers @dddjnet/domain-experts
+/src/DDDJNet.Shared/      @dddjnet/maintainers
+
+# ─── Application Layer ───
+/src/DDDJNet.Application/ @dddjnet/maintainers @dddjnet/application-experts
+
+# ─── Infrastructure ───
+/src/DDDJNet.Infrastructure/  @dddjnet/maintainers @dddjnet/infra-experts
+/src/DDDJNet.ServiceDefaults/ @dddjnet/maintainers
+
+# ─── API & Deployment ───
+/src/DDDJNet.Api/         @dddjnet/maintainers
+/src/DDDJNet.AppHost/     @dddjnet/maintainers @dddjnet/aspire-experts
+/docker-compose.yml       @dddjnet/maintainers @dddjnet/infra-experts
+/docker/                  @dddjnet/maintainers @dddjnet/infra-experts
+/helm/                    @dddjnet/maintainers @dddjnet/infra-experts
+
+# ─── MCP Server (AI-Native 重点) ───
+/src/DDDJNet.McpServer/   @dddjnet/maintainers @dddjnet/ai-experts
+
+# ─── Tests ───
+# 测试代码是项目质量保证,需要 review 但门槛稍低
+/tests/                   @dddjnet/maintainers @dddjnet/qa-experts
+
+# ─── Documentation ───
+# 文档是项目的"门面",需确保风格一致
+/docs/                    @dddjnet/maintainers @dddjnet/docs-experts
+/README.md                @dddjnet/maintainers @dddjnet/docs-experts
+/README.en.md             @dddjnet/maintainers @dddjnet/docs-experts
+/CONTRIBUTING.md          @dddjnet/maintainers
+/CHANGELOG.md             @dddjnet/maintainers
+/CODE_OF_CONDUCT.md       @dddjnet/maintainers
+/SECURITY.md              @dddjnet/maintainers
+/LICENSE                  @dddjnet/maintainers
+
+# ─── CI/CD & Infrastructure as Code ───
+/.github/                 @dddjnet/maintainers @dddjnet/devops-experts
+/.github/workflows/       @dddjnet/maintainers @dddjnet/devops-experts
+/.github/CODEOWNERS       @dddjnet/maintainers
+/.github/FUNDING.yml      @dddjnet/maintainers
+/.github/ISSUE_TEMPLATE/  @dddjnet/maintainers
+/.github/PULL_REQUEST_TEMPLATE.md  @dddjnet/maintainers
+
+# ─── Brand & Marketing Assets ───
+/docs/assets/             @dddjnet/maintainers @dddjnet/design-experts
+
+# ─── Configuration Files ───
+/package.json             @dddjnet/maintainers
+/.editorconfig            @dddjnet/maintainers
+/.gitignore               @dddjnet/maintainers
+/.gitattributes           @dddjnet/maintainers
+/.dockerignore            @dddjnet/maintainers
+/DDDJNet.slnx             @dddjnet/maintainers
+
+# ─── Sensitive Files (only Lead Maintainer) ───
+# 这些文件只能由 Lead Maintainer 修改
+# /SECURITY.md             @dddjnet/lead-maintainer
+# /CODE_OF_CONDUCT.md      @dddjnet/lead-maintainer
+# /LICENSE                 @dddjnet/lead-maintainer
+# /.github/FUNDING.yml     @dddjnet/lead-maintainer

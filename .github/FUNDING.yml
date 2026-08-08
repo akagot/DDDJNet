@@ -1,0 +1,33 @@
+# These are supported funding model platforms
+#
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+#
+# ----------------------------------------------------------------------
+# DDDJNet Sponsorship Configuration
+# 让每一位赞助,都让 DDDJNet 走得更远
+# See docs/SPONSOR.md and docs/SPONSOR-TIERS.md for tier details.
+# ----------------------------------------------------------------------
+
+# Primary: GitHub Sponsors (preferred, lowest fees)
+github: [dddjnet]
+
+# Open Collective (transparent finances, good for corporate sponsors)
+opencollective: dddjnet
+
+# Patreon (recurring monthly support)
+patreon: dddjnet
+
+# Buy Me a Coffee (one-time tips, low friction)
+custom: ["https://buymeacoffee.com/dddjnet"]
+
+# Additional platforms:
+# - Tidelift (for enterprise users who need SLAs)
+# - Thanks.dev (GitHub-native sponsorship with better UX)
+# - Polar (modern, community-focused)
+# - IssueHunt (bounty-driven, good for specific features)
+# - Ko-fi (alternative one-time tips)
+
+# Community partners / platforms (links, not direct funding):
+# - Open Collective: https://opencollective.com/dddjnet
+# - GitHub Sponsors: https://github.com/sponsors/dddjnet
+# - 企业赞助: enterprise@dddjnet.com

@@ -1,0 +1,26 @@
+---
+name: ❓ Question
+about: Ask a question or get help
+title: "[question] "
+labels: ["question"]
+---
+
+## What are you trying to do?
+
+A clear description of your goal.
+
+## What have you tried?
+
+Show what you've attempted and the result.
+
+```csharp
+// Code you tried
+```
+
+## Environment
+
+| Item | Value |
+|------|-------|
+| DDDJNet version | |
+| .NET SDK version | |
+| OS | |

@@ -1,0 +1,41 @@
+---
+name: 🐛 Bug report
+about: Something isn't working correctly
+title: "[bug] "
+labels: ["bug"]
+---
+
+## Describe the bug
+
+A clear and concise description of what the bug is.
+
+## Reproduction steps
+
+1. ...
+2. ...
+3. ...
+
+## Expected behavior
+
+What you expected to happen.
+
+## Actual behavior
+
+What actually happened.
+
+```text
+Paste error message / stack trace here
+```
+
+## Environment
+
+| Item | Value |
+|------|-------|
+| DDDJNet version | e.g. 0.2.0 |
+| .NET SDK version | output of `dotnet --version` |
+| OS | e.g. Windows 11 / macOS 14 / Ubuntu 24.04 |
+| Database & version | e.g. PostgreSQL 17 |
+
+## Additional context
+
+Any other context, screenshots, or related issues.

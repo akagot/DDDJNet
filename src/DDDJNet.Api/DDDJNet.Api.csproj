@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DDDJNet.Application\DDDJNet.Application.csproj" />
     <ProjectReference Include="..\DDDJNet.Infrastructure\DDDJNet.Infrastructure.csproj" />
+    <ProjectReference Include="..\DDDJNet.ServiceDefaults\DDDJNet.ServiceDefaults.csproj" />
     <ProjectReference Include="..\DDDJNet.Shared\DDDJNet.Shared.csproj" />
   </ItemGroup>
 
