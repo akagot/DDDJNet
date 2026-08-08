@@ -706,6 +706,6 @@ SOFTWARE.
 
 **Made with ☕ and 💜 by [DDDJNet Contributors](https://github.com/DDDJNet/DDDJNet/graphs/contributors)**
 
-<sub>📅 最后更新:2026-08 · 🏷️ v1.0.0-preview · 🌐 简体中文</sub>
+<sub>📅 最后更新:2026-08-08 · 🏷️ v1.2.0 · 🌐 简体中文</sub>
 
 </div>
