@@ -1,8 +1,8 @@
 using DDDJNet.Application.Common.Interfaces;
 using DDDJNet.Domain.Ordering;
 using DDDJNet.Infrastructure.Common;
-using DDDJNet.Infrastructure.Outbox;
 using DDDJNet.Infrastructure.Observability;
+using DDDJNet.Infrastructure.Outbox;
 using DDDJNet.Infrastructure.Persistence;
 using DDDJNet.Infrastructure.Persistence.Interceptors;
 using DDDJNet.Infrastructure.Persistence.Repositories;

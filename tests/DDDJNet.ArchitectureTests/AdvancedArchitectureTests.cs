@@ -118,10 +118,12 @@ public sealed class AdvancedArchitectureTests
         foreach (var type in aggregateTypes)
         {
             // Id 属性允许 setter
+            // 只检查聚合根自身声明的属性,避免误报接口继承的"CreatedOn/UpdatedOn"等审计字段。
             var setters = type
                 .GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
                 .Where(p => p.CanWrite
                     && p.GetSetMethod(nonPublic: false) is not null
+                    && p.DeclaringType == type  // 排除接口/基类声明的属性
                     && p.Name != "Id")
                 .ToList();
 

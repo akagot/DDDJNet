@@ -145,31 +145,58 @@ public sealed class ArchitectureTests
     [Fact]
     public void Integration_Events_Should_Implement_IIntegrationEvent()
     {
-        var result = Types.InAssembly(typeof(DDDJNet.Domain.SeedWork.AggregateRoot<>).Assembly)
+        // 用 BeAssignableTo 替代 ImplementInterface —— 记录(record)的接口实现在 NetArchTest 中
+        // 存在已知问题(主构造函数 + record + 链式继承),BeAssignableTo 通过 IsAssignableFrom 判断更稳。
+        var types = Types.InAssembly(typeof(DDDJNet.Domain.SeedWork.AggregateRoot<>).Assembly)
             .That()
             .HaveNameEndingWith("IntegrationEvent")
-            .Should()
-            .ImplementInterface(typeof(DDDJNet.Domain.SeedWork.IIntegrationEvent))
-            .GetResult();
+            .And()
+            .AreClasses()
+            .And()
+            .AreNotAbstract()
+            .GetTypes()
+            .Where(t => typeof(DDDJNet.Domain.SeedWork.IIntegrationEvent).IsAssignableFrom(t))
+            .Select(t => t.FullName)
+            .ToList();
 
-        Assert.True(result.IsSuccessful,
-            $"集成事件必须实现 IIntegrationEvent:\n{string.Join("\n", result.FailingTypeNames ?? [])}");
+        var expected = Types.InAssembly(typeof(DDDJNet.Domain.SeedWork.AggregateRoot<>).Assembly)
+            .That()
+            .HaveNameEndingWith("IntegrationEvent")
+            .And()
+            .AreClasses()
+            .And()
+            .AreNotAbstract()
+            .GetTypes()
+            .Select(t => t.FullName)
+            .ToList();
+
+        var missing = expected.Except(types).ToList();
+        Assert.True(missing.Count == 0,
+            $"集成事件必须实现 IIntegrationEvent:\n{string.Join("\n", missing)}");
     }
 
     [Fact]
     public void Domain_Events_Should_Implement_IDomainEvent()
     {
-        var result = Types.InAssembly(typeof(DDDJNet.Domain.SeedWork.AggregateRoot<>).Assembly)
+        var allTypes = Types.InAssembly(typeof(DDDJNet.Domain.SeedWork.AggregateRoot<>).Assembly)
             .That()
             .HaveNameEndingWith("Event")
             .And()
             .DoNotHaveNameEndingWith("IntegrationEvent")
-            .Should()
-            .ImplementInterface(typeof(DDDJNet.Domain.SeedWork.IDomainEvent))
-            .GetResult();
+            .And()
+            .AreClasses()
+            .And()
+            .AreNotAbstract()
+            .GetTypes()
+            .ToList();
 
-        Assert.True(result.IsSuccessful,
-            $"领域事件必须实现 IDomainEvent:\n{string.Join("\n", result.FailingTypeNames ?? [])}");
+        var missing = allTypes
+            .Where(t => !typeof(DDDJNet.Domain.SeedWork.IDomainEvent).IsAssignableFrom(t))
+            .Select(t => t.FullName)
+            .ToList();
+
+        Assert.True(missing.Count == 0,
+            $"领域事件必须实现 IDomainEvent:\n{string.Join("\n", missing)}");
     }
 
     [Fact]

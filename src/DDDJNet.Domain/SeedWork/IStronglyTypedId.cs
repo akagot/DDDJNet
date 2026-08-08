@@ -111,7 +111,7 @@ public static class UuidV7
         var bytes = guid.ToByteArray(bigEndian: true);
         var ms = ((long)bytes[0] << 40) | ((long)bytes[1] << 32) |
                  ((long)bytes[2] << 24) | ((long)bytes[3] << 16) |
-                 ((long)bytes[4] << 8)  | bytes[5];
+                 ((long)bytes[4] << 8) | bytes[5];
         return DateTimeOffset.FromUnixTimeMilliseconds(ms);
     }
 }

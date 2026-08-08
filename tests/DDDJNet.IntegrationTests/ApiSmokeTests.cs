@@ -7,23 +7,33 @@ using Xunit;
 namespace DDDJNet.IntegrationTests;
 
 /// <summary>
+/// 自定义的 <see cref="WebApplicationFactory{TEntryPoint}"/> —— 在 <c>ConfigureWebHost</c> 里统一覆盖
+/// 测试环境配置,这样所有测试方法共享同一个 host,避免 <c>WithWebHostBuilder</c> 在每个测试里重建 host
+/// 触发"重复注册 health check"等副作用。
+/// </summary>
+public sealed class DddjNetWebApplicationFactory : WebApplicationFactory<Program>
+{
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("Database:AutoMigrate", "false");
+        builder.UseEnvironment("Testing");
+    }
+}
+
+/// <summary>
 /// 端到端集成测试 —— 用 <see cref="WebApplicationFactory{TEntryPoint}"/> 启动真实的 API 进程,
 /// 然后像客户端一样通过 HttpClient 调用接口、断言响应。
 /// <para>
 /// 这些测试不依赖外部数据库(用 EF Core InMemory 替代),CI 跑起来快、可重复。
 /// 生产级持久化测试可改用 Testcontainers(PostgreSQL/Redis/RabbitMQ 真实容器)。</para>
 /// </summary>
-public sealed class ApiSmokeTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class ApiSmokeTests : IClassFixture<DddjNetWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly DddjNetWebApplicationFactory _factory;
 
-    public ApiSmokeTests(WebApplicationFactory<Program> factory)
+    public ApiSmokeTests(DddjNetWebApplicationFactory factory)
     {
-        _factory = factory.WithWebHostBuilder(builder =>
-        {
-            builder.UseSetting("Database:AutoMigrate", "false");
-            builder.UseEnvironment("Testing");
-        });
+        _factory = factory;
     }
 
     [Fact]

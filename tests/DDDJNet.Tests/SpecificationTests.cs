@@ -1,5 +1,5 @@
-using DDDJNet.Domain.SeedWork;
 using DDDJNet.Domain.Ordering.Orders;
+using DDDJNet.Domain.SeedWork;
 using DDDJNet.Shared.Specifications;
 
 namespace DDDJNet.Tests;

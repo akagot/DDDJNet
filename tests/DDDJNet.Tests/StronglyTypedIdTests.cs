@@ -125,7 +125,17 @@ public class StronglyTypedIdTests
 /// <summary>测试用:返回固定值的 Id 工厂。</summary>
 file sealed class FixedIdFactory<TId>(Guid value) : IIdFactory<TId> where TId : struct
 {
-    public TId New() => (TId)Activator.CreateInstance(typeof(TId), value)!;
+    public TId New()
+    {
+        // 使用反射 + NonPublic 标志,避免对私有构造函数调用失败（Activator 默认只找 public ctor）。
+        var ctor = typeof(TId).GetConstructor(
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance,
+            binder: null,
+            types: [typeof(Guid)],
+            modifiers: null)
+            ?? throw new InvalidOperationException($"类型 {typeof(TId).FullName} 必须有一个接收 Guid 的构造函数。");
+        return (TId)ctor.Invoke([value]);
+    }
 }
 
 /// <summary>测试用:总是抛异常的 Id 工厂,用于验证错误传播。</summary>

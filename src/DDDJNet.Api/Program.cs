@@ -2,6 +2,7 @@ using Asp.Versioning;
 using DDDJNet.Api.Common;
 using DDDJNet.Api.Endpoints;
 using DDDJNet.Application;
+using DDDJNet.Domain.SeedWork;
 using DDDJNet.Infrastructure;
 using DDDJNet.Infrastructure.Persistence;
 using DDDJNet.ServiceDefaults;
@@ -29,7 +30,8 @@ builder.Host.UseSerilog((ctx, cfg) => cfg
 builder.Services.AddApplication();           // 应用层：MediatR + FluentValidation + Mapster + 管道行为
 builder.Services.AddInfrastructure(builder.Configuration);  // 基础设施层：EF Core + 仓储 + 拦截器
 
-// 4. 注册多租户解析器（按需启用）。
+// 4. 注册多租户解析器 + 租户上下文（按需启用）。
+builder.Services.AddSingleton<ITenantContext, AsyncLocalTenantContext>();
 builder.Services.AddSingleton<ITenantResolver>(_ =>
     new HeaderTenantResolver(TenantResolutionStrategy.All));
 
