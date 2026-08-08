@@ -1,0 +1,44 @@
+<Project>
+
+  <!--
+    DDDJNet 解决方案级 MSBuild 配置。
+    对所有项目生效：统一 NoWarn、TreatWarningsAsErrors 默认值、GlobalAnalyzerConfigFiles。
+  -->
+
+  <PropertyGroup>
+    <!-- 抑制已知误报 / 误升级为错误的诊断 -->
+    <!-- NU1510: 包被标记为可剪除，对传递依赖无效 -->
+    <!-- IDE1006: 命名风格冲突（私有字段是否带下划线），DDDJNet 使用无下划线风格 -->
+    <!-- CS1591: 缺少 XML 注释，测试项目不需要 -->
+    <!-- MSB3277: 多版本冲突警告，已通过中央包管理显式锁定版本 -->
+    <!-- NU1902/NU1903: 已知漏洞警告 —— 由 GitHub Dependabot 定期 PR 跟进,不在构建时阻塞 -->
+    <NoWarn>$(NoWarn);NU1510;IDE1006;CS1591;MSB3277;NU1902;NU1903;NU1904</NoWarn>
+
+    <!-- 默认关闭 TreatWarningsAsErrors，由 CI 显式开启 -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <!-- 启用最新 C# 与 .NET 特性 -->
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    强制统一 EF Core + Npgsql 系列包版本,
+    解决 MSB3277（EF Core Relational 10.0.4 vs 10.0.9 / Npgsql 10.0.2 vs 10.0.3）的版本冲突。
+    任何传递依赖若引入旧版本，将被强制升级。
+  -->
+  <ItemGroup>
+    <PackageReference Update="Microsoft.EntityFrameworkCore" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.Relational" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.Abstractions" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.Design" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
+    <PackageReference Update="Microsoft.EntityFrameworkCore.Cosmos" Version="10.0.9" />
+    <PackageReference Update="Npgsql" Version="10.0.3" />
+    <PackageReference Update="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+
+</Project>

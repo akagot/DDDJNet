@@ -1,0 +1,38 @@
+name: Auto-label
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.issue.title.toLowerCase();
+            const body = (context.payload.issue.body || '').toLowerCase();
+            const text = title + ' ' + body;
+
+            const labels = [];
+
+            if (/bug|fix|error|crash|broken|fail|崩溃|错误|异常|失败/.test(text)) labels.push('bug');
+            if (/feature|enhancement|add|new|request|功能|新增|新功能|需求/.test(text)) labels.push('enhancement');
+            if (/doc|readme|tutorial|文档|教程|说明/.test(text)) labels.push('documentation');
+            if (/question|how|why|help|问题|求助|怎么办/.test(text)) labels.push('question');
+            if (/domain|aggregate|entity|value object|聚合|值对象|领域|实体/.test(text)) labels.push('area: domain');
+            if (/api|endpoint|controller|minimals|端点|接口/.test(text)) labels.push('area: api');
+            if (/infra|ef|db|database|repository|数据库|仓储/.test(text)) labels.push('area: infrastructure');
+            if (/microservice|aspire|service discovery|yarp|微服务|服务发现|网关/.test(text)) labels.push('area: microservices');
+            if (/perf|slow|optim|性能|慢|优化/.test(text)) labels.push('performance');
+            if (/test|测试/.test(text)) labels.push('test');
+
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                labels: labels
+              });
+            }

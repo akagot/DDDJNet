@@ -1,0 +1,17 @@
+apiVersion: v2
+name: dddjnet-api
+description: DDDJNet API — A .NET 10 DDD microservices framework
+type: application
+version: 0.2.0
+appVersion: "0.2.0"
+keywords:
+  - dotnet
+  - ddd
+  - microservices
+  - clean-architecture
+home: https://github.com/DDDJNet/DDDJNet
+sources:
+  - https://github.com/DDDJNet/DDDJNet
+maintainers:
+  - name: DDDJNet Contributors
+    email: hello@dddjnet.com

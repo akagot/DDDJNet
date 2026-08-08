@@ -1,0 +1,33 @@
+* text=auto eol=lf
+
+# Source code
+*.cs      text eol=lf
+*.csproj  text eol=lf
+*.props   text eol=lf
+*.targets text eol=lf
+*.slnx    text eol=lf
+*.sln     text eol=lf
+*.config  text eol=lf
+
+# Scripts
+*.sh      text eol=lf
+*.ps1     text eol=lf
+*.bat     text eol=lf
+
+# Docs
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.json    text eol=lf
+*.xml     text eol=lf
+
+# Docker
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+
+# EditorConfig
+.editorconfig text eol=lf
+
+# Git
+.gitignore  text eol=lf
+.gitattributes text eol=lf

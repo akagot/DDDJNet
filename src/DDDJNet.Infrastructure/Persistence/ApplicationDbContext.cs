@@ -1,7 +1,10 @@
 using DDDJNet.Application.Common.Interfaces;
+using DDDJNet.Domain.Coupons;
+using DDDJNet.Domain.Inventory.Items;
 using DDDJNet.Domain.Ordering.Customers;
 using DDDJNet.Domain.Ordering.Orders;
 using DDDJNet.Domain.Ordering.Products;
+using DDDJNet.Domain.Outbox;
 using DDDJNet.Domain.SeedWork;
 using DDDJNet.Infrastructure.Persistence.Configurations;
 using DDDJNet.Infrastructure.Persistence.Interceptors;
@@ -36,6 +39,18 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext, IUnitOfWor
 
     /// <inheritdoc/>
     public DbSet<Customer> Customers => Set<Customer>();
+
+    /// <inheritdoc/>
+    public DbSet<InventoryItem> InventoryItems => Set<InventoryItem>();
+
+    /// <inheritdoc/>
+    public DbSet<Coupon> Coupons => Set<Coupon>();
+
+    /// <inheritdoc/>
+    public DbSet<CouponClaim> CouponClaims => Set<CouponClaim>();
+
+    /// <summary>Outbox 消息集合（Outbox Pattern）。</summary>
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     /// <inheritdoc/>
     IUnitOfWork IApplicationDbContext.UnitOfWork => this;

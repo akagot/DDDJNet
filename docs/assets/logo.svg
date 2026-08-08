@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#logo-bg)"/>
+  <text x="100" y="118" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="86" font-weight="900" fill="#22d3ee">D</text>
+  <text x="100" y="160" text-anchor="middle" font-family="Inter, sans-serif"
+        font-size="22" font-weight="600" fill="#a78bfa">DDDJNet</text>
+</svg>

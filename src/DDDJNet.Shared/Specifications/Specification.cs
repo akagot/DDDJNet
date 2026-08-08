@@ -12,6 +12,9 @@ namespace DDDJNet.Shared.Specifications;
 /// <para>
 /// 同时实现了 <c>Expression</c> 版本，可直接喂给 EF Core 的 <c>IQueryable.Where</c>，做到"一套规则，领域层与仓储层通用"。
 /// </para>
+/// <para>
+/// <b>注意</b>：本规约只用来表达<b>查询条件</b>，不建议用它封装"业务规则校验"（如 "用户能否下单"），
+/// 那种应该走聚合根的业务方法 + Result 模式。理由可参考 ardalis/Specification 的官方立场。</para>
 /// </summary>
 /// <typeparam name="T">规约所约束的实体类型。</typeparam>
 public abstract class Specification<T>
@@ -83,8 +86,15 @@ internal sealed class NotSpecification<T>(Specification<T> spec) : Specification
 /// </summary>
 public static class Specification
 {
+    /// <summary>从 Lambda 表达式快速构造规约。</summary>
     public static Specification<T> For<T>(Expression<Func<T, bool>> expression) =>
         new ExpressionSpecification<T>(expression);
+
+    /// <summary>无匹配条件（恒真），常用作"全部"语义的占位符。</summary>
+    public static Specification<T> All<T>() => new ExpressionSpecification<T>(_ => true);
+
+    /// <summary>无匹配条件（恒假），常用作"不匹配"语义的占位符。</summary>
+    public static Specification<T> None<T>() => new ExpressionSpecification<T>(_ => false);
 
     private sealed class ExpressionSpecification<T>(Expression<Func<T, bool>> expression)
         : Specification<T>

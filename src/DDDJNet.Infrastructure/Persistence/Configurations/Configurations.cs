@@ -11,7 +11,7 @@ namespace DDDJNet.Infrastructure.Persistence.Configurations;
 /// 强类型 Id 与 <see cref="Guid"/> 之间的值转换辅助方法。
 /// 强类型 Id 都是 <c>readonly record struct</c>，EF Core 不认识，需要告诉它怎么存取。
 /// </summary>
-internal static class StronglyTypedIdConverters
+internal static partial class StronglyTypedIdConverters
 {
     public static ValueConverter<OrderId, Guid> OrderIdConverter { get; } =
         new(v => v.Value, v => OrderId.From(v));

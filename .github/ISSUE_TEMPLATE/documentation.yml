@@ -1,0 +1,40 @@
+---
+name: 📚 Documentation improvement
+about: Improve, fix, or extend the documentation
+title: "[docs] "
+labels: ["documentation"]
+---
+
+## Type of change
+
+- [ ] Fix typo / grammar
+- [ ] Improve explanation
+- [ ] Add missing content
+- [ ] Translate to another language
+- [ ] Restructure or reorganize
+- [ ] Other: ___
+
+## Affected file(s)
+
+- [ ] README.md
+- [ ] README.en.md
+- [ ] docs/ARCHITECTURE.md
+- [ ] docs/GETTING-STARTED.md
+- [ ] docs/MICROSERVICES.md
+- [ ] docs/BEST-PRACTICES.md
+- [ ] docs/ROADMAP.md
+- [ ] docs/COMPARISON.md
+- [ ] docs/PROMOTION.md
+- [ ] CONTRIBUTING.md
+- [ ] CHANGELOG.md
+- [ ] Other: ___
+
+## Language
+
+- [ ] Chinese (中文)
+- [ ] English
+- [ ] Other: ___
+
+## Description
+
+A clear description of what you're changing and why.

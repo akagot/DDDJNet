@@ -1,0 +1,32 @@
+image:
+  repository: dddjnet/api
+  tag: ""  # defaults to Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+environment: Production
+
+otel:
+  exporterEndpoint: http://otel-collector:4317
+
+database:
+  connectionString: Host=postgres;Port=5432;Database=dddjnet;Username=dddjnet;Password=CHANGE_ME

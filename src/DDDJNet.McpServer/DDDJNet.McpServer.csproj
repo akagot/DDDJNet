@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DDDJNet.McpServer</RootNamespace>
+    <AssemblyName>DDDJNet.McpServer</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Microsoft.Extensions.Hosting / Logging.Console 通过 FrameworkReference 隐式获取,
+      显式声明会触发 NU1510（包可剪除）警告，因此省略。
+      ModelContextProtocol 1.0.0 是首个稳定 GA 版本，支持 .NET 10 + NativeAOT。
+    -->
+    <PackageReference Include="ModelContextProtocol" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DDDJNet.Shared\DDDJNet.Shared.csproj" />
+    <ProjectReference Include="..\DDDJNet.Domain\DDDJNet.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

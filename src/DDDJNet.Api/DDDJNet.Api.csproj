@@ -10,6 +10,10 @@
     <PackageReference Include="Asp.Versioning.Mvc" Version="10.0.0" />
     <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <!--
+      Microsoft.OpenApi 通过 Microsoft.AspNetCore.OpenApi 传递引入,
+      显式声明 2.0.0 会触发 GHSA-v5pm-xwqc-g5wc 高危漏洞告警;不显式声明即可。
+    -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -22,6 +26,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DDDJNet.Application\DDDJNet.Application.csproj" />
     <ProjectReference Include="..\DDDJNet.Infrastructure\DDDJNet.Infrastructure.csproj" />
+    <ProjectReference Include="..\DDDJNet.ServiceDefaults\DDDJNet.ServiceDefaults.csproj" />
     <ProjectReference Include="..\DDDJNet.Shared\DDDJNet.Shared.csproj" />
   </ItemGroup>
 

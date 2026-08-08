@@ -1,0 +1,42 @@
+---
+name: 🎯 Performance issue
+about: Report a performance bottleneck
+title: "[perf] "
+labels: ["performance"]
+---
+
+## Context
+
+What operation is slow? (e.g. "GET /api/v1/orders list with 10K rows")
+
+## Benchmark / Measurement
+
+```text
+Method |     Mean |   Error |  StdDev |  Gen0 | Allocated |
+------- |---------:|--------:|--------:|------:|----------:|
+Method1 | 123.4 ms | 1.2 ms  | 0.8 ms  |     - |     45 MB |
+Method2 |  23.4 ms | 0.4 ms  | 0.3 ms  |     - |     12 MB |
+```
+
+## Steps to reproduce
+
+1. ...
+2. ...
+
+## Environment
+
+| Item | Value |
+|------|-------|
+| DDDJNet version | |
+| .NET SDK version | |
+| Database | |
+| Rows in DB | |
+| Concurrent requests | |
+
+## Expected
+
+What you consider acceptable performance.
+
+## Actual
+
+What you observe.

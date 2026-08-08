@@ -1,0 +1,46 @@
+name: DDDJNet Dev Stack
+
+# 一键拉起 DDDJNet 本地开发环境：PostgreSQL + 可选 Aspire Dashboard
+# 用法：docker compose -f docker-compose.dev.yml up -d
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: dddjnet-postgres
+    environment:
+      POSTGRES_USER: dddjnet
+      POSTGRES_PASSWORD: dddjnet
+      POSTGRES_DB: dddjnet
+    ports:
+      - "5432:5432"
+    volumes:
+      - dddjnet-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dddjnet -d dddjnet"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: dddjnet-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@dddjnet.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    profiles: ["tools"]  # 仅在 --profile tools 启动
+
+  # Aspire Dashboard 可视化
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    container_name: dddjnet-aspire-dashboard
+    ports:
+      - "15000:18888"
+    environment:
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    profiles: ["tools"]
+
+volumes:
+  dddjnet-pgdata:
+    driver: local
