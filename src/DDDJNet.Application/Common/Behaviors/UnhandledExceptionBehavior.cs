@@ -28,7 +28,8 @@ public sealed class UnhandledExceptionBehavior<TRequest, TResponse> : IPipelineB
         catch (Exception ex)
         {
             var requestName = typeof(TRequest).Name;
-            _logger.LogError(ex, "请求 {RequestName} 发生未处理异常: {@Request}", requestName, request);
+            // 异常时也不记录请求体，避免敏感信息进入日志系统。
+            _logger.LogError(ex, "请求 {RequestName} 发生未处理异常", requestName);
             throw;
         }
     }

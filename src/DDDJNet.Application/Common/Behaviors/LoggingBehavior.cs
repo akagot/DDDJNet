@@ -18,7 +18,9 @@ public sealed class LoggingBehavior<TRequest, TResponse> : IPipelineBehavior<TRe
     {
         var requestName = typeof(TRequest).Name;
 
-        _logger.LogInformation("处理请求 {RequestName}: {@Request}", requestName, request);
+        // 只记录请求类型名，不记录完整请求体（可能包含邮箱、地址等敏感数据）。
+        // 如需调试请求详情，可在 Handler 内部用 Debug 级别按需记录。
+        _logger.LogInformation("处理请求 {RequestName}", requestName);
         var sw = System.Diagnostics.Stopwatch.StartNew();
         try
         {
